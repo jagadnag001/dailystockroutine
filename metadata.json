@@ -1,0 +1,8 @@
+{
+  "name": "Folio Tape — Stock Chart Analysis",
+  "description": "Editorial stock chart analysis and daily routine terminal with multi-timeframe Donchian breakout tape, EP4/EP9 & HVE markers, SSGA sector tracker, CandleGlance grid, and 7 WCAG AA themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

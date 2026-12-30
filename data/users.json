@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "id": "env_admin",
+      "username": "admin",
+      "displayName": "Administrator",
+      "role": "admin",
+      "status": "active",
+      "passwordHash": "60d00e9c69b4c8937f91779ad0d8b1970b06969ef1de215075a8e5776fbf7b31e6fe36986fed3de34ccd6ce6ceed8c24d6887c2557d07926f52175b252061f0e",
+      "salt": "3436811c62170e50b0718f239494f975",
+      "tokenVersion": 1,
+      "mustChangePassword": false,
+      "createdAt": "2026-12-29T16:26:30.625Z",
+      "lastLoginAt": "2026-12-29T19:32:03.107Z"
+    },
+    {
+      "id": "usr_a932796822244ea6",
+      "username": "verify_ui_1",
+      "displayName": "verify_ui_1",
+      "role": "user",
+      "status": "active",
+      "passwordHash": "c7193ea9ac791bb69847e121de2b4075a1f30dad73a67e2674841dbf78f0992ed4a5053384b54b5e7395701b844656fc87ab44b177b50a347cea380b557c4f63",
+      "salt": "bbefb3fd3f7d794b2cefa46293c70175",
+      "tokenVersion": 1,
+      "mustChangePassword": false,
+      "createdAt": "2026-12-29T19:49:44.631Z",
+      "lastLoginAt": "2026-12-29T23:37:12.215Z"
+    }
+  ]
+}

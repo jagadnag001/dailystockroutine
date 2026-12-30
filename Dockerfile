@@ -1,0 +1,36 @@
+# Multi-stage production Dockerfile for Daily Routine Light (Folio Tape)
+# Build: docker build -t daily-routine-light:latest .
+# Run:   docker run -p 3000:3000 -v routine_data:/app/data daily-routine-light:latest
+
+FROM node:22-alpine AS builder
+WORKDIR /app
+
+COPY package.json package-lock.json* bun.lock* ./
+RUN npm install --no-audit --no-fund
+
+COPY . .
+RUN npm run build
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=3000
+
+COPY package.json package-lock.json* bun.lock* ./
+RUN npm install --omit=dev --no-audit --no-fund
+
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/server.ts ./server.ts
+COPY --from=builder /app/src ./src
+COPY --from=builder /app/tsconfig.json ./tsconfig.json
+COPY --from=builder /app/metadata.json ./metadata.json
+
+RUN mkdir -p /app/data
+
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:${PORT}/api/health || exit 1
+
+CMD ["npx", "tsx", "server.ts"]

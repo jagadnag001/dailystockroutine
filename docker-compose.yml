@@ -1,0 +1,21 @@
+services:
+  daily-routine-light:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: daily-routine-light:latest
+    container_name: daily-routine-light
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # Optional: set server-managed admin credentials (leave blank for in-app first-run admin setup)
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - routine_data:/app/data
+
+volumes:
+  routine_data:
